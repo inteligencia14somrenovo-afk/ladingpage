@@ -36,10 +36,10 @@ export function Navbar() {
       <div className="container mx-auto flex items-center justify-between px-6 py-4">
         <a
           href="#top"
-          className={`flex items-center group rounded-2xl px-3 py-1.5 transition-smooth ${
+          className={`flex items-center transition-smooth ${
             scrolled
               ? "bg-transparent"
-              : "bg-white/85 backdrop-blur-md shadow-soft"
+              : "bg-transparent"
           }`}
         >
           <img
@@ -47,7 +47,7 @@ export function Navbar() {
             alt="Som Renovo — Escola de Música"
             width={220}
             height={70}
-            className="h-20 sm:h-24 w-auto object-contain group-hover:scale-[1.03] transition-smooth"
+            className="h-30 sm:h-40 w-auto object-contain group-hover:scale-[1.03] transition-smooth"
           />
         </a>
 
