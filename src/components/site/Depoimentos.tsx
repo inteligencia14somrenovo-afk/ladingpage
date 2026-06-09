@@ -2,10 +2,10 @@ import { useState } from "react";
 import { Star, Quote, ChevronLeft, ChevronRight } from "lucide-react";
 
 const depoimentos = [
-  { nome: "Mariana S.", papel: "Mãe da aluna Helena, 7 anos", texto: "Minha filha floresceu na Som Renovo. Hoje ela toca, canta e descobriu uma nova paixão. A escola é simplesmente incrível." },
-  { nome: "Lucas P.", papel: "Aluno de Guitarra", texto: "Os professores são excelentes e a estrutura é de outro nível. Em poucos meses evoluí mais do que imaginei." },
-  { nome: "Rafael M.", papel: "Pai do aluno Pedro, 10 anos", texto: "Ambiente acolhedor, ensino sério e muito carinho com as crianças. Recomendo de olhos fechados." },
-  { nome: "Camila R.", papel: "Aluna de Canto", texto: "Entrei tímida e hoje me apresento em recitais. A Som Renovo mudou minha vida." },
+  { nome: "Lays Pinheiro", papel: "Mãe de aluna", texto: "Adoro as aulas! Minha filha desenvolveu muito seus talentos! Obrigada pela dedicação dos professores!" },
+  { nome: "Wallace Policarpo", papel: "Cliente", texto: "Melhor escola musical de Rondônia, exelente atendimento, melhores condições, ambiente top!" },
+  { nome: "Elisabete Roque", papel: "Mãe de aluno", texto: "Ótima escola de música, boa localização, professores capacitados e atenciosos. Recomendo." },
+  { nome: "Alice Athayde", papel: "Aluna", texto: "A experiência é otima, adorei os professores, e consegui aprender rápido, as aulas sao bem didáticas e dinâmicas, eu nao sou mt fã de teoria mas confesso que gostei da forma q passaram, o livro nao é complicado e tem bastante imagens." },
 ];
 
 export function Depoimentos() {

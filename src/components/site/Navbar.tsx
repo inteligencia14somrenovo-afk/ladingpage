@@ -16,7 +16,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
+    const onScroll = () => setScrolled(window.scrollY > 50);
     onScroll();
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
@@ -33,7 +33,9 @@ export function Navbar() {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto flex items-center justify-between px-6 py-4">
+      <div className={`container mx-auto flex items-center justify-between px-6 transition-all duration-300${
+    scrolled ? "py-2" : "py-4"
+        }`} >
         <a
           href="#top"
           className={`flex items-center transition-smooth ${
@@ -47,7 +49,11 @@ export function Navbar() {
             alt="Som Renovo — Escola de Música"
             width={220}
             height={70}
-            className="h-30 sm:h-40 w-auto object-contain group-hover:scale-[1.03] transition-smooth"
+            className={`w-auto object-contain transition-all duration-300 ${
+                  scrolled
+                   ? "h-16 sm:h-20"
+                   : "h-30 sm:h-40"
+            }`}
           />
         </a>
 

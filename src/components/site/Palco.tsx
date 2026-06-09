@@ -30,6 +30,52 @@ export function Palco() {
         </div>
       </div>
 
+      <div className="max-w-4xl mx-auto mt-16">
+  <div className="rounded-3xl border border-border bg-card shadow-card p-8 md:p-12">
+    <div className="text-center mb-8">
+      <h3 className="text-3xl font-bold">
+        Horário de Funcionamento
+      </h3>
+
+      <p className="text-muted-foreground mt-2">
+        Estamos prontos para receber você e sua família.
+      </p>
+    </div>
+
+    <div className="space-y-6">
+      <div className="flex justify-between items-center border-b border-border pb-4">
+        <span className="font-semibold">
+          Segunda a Quinta
+        </span>
+
+        <span>
+          08h às 12h • 14h às 20h
+        </span>
+      </div>
+
+      <div className="flex justify-between items-center border-b border-border pb-4">
+        <span className="font-semibold">
+          Sexta-feira
+        </span>
+
+        <span>
+          14h às 20h
+        </span>
+      </div>
+
+      <div className="flex justify-between items-center">
+        <span className="font-semibold">
+          Sábado
+        </span>
+
+        <span>
+          08h às 12h
+        </span>
+      </div>
+    </div>
+  </div>
+</div>
+
       {/* Pillars */}
       <div className="bg-background py-20 md:py-28">
         <div className="container mx-auto px-6">

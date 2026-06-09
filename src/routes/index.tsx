@@ -21,7 +21,14 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: "Som Renovo — Escola de Música" },
       { property: "og:description", content: "Transformando vidas através da música. Agende sua aula experimental gratuita." },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical",
+              href: "/",
+           }, {
+              rel: "icon",
+              type: "image/png",
+              href: "/favicon.png",
+           },
+         ],
   }),
   component: Index,
 });
