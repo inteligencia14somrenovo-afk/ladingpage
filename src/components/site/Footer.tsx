@@ -7,8 +7,14 @@ export function Footer() {
       <div className="container mx-auto px-6">
         <div className="grid lg:grid-cols-4 md:grid-cols-2 gap-10 mb-12">
           <div>
-            <div className="inline-flex bg-white rounded-2xl p-3 mb-5 shadow-soft">
-              <img src={logo} alt="Som Renovo" width={200} height={64} className="h-14 w-auto object-contain" />
+            <div className="inline-flex bg-neutral-900 rounded-2xl p-3 mb-5 shadow-soft">
+              <img
+            src={logo}
+            alt="Som Renovo — Escola de Música"
+            width={220}
+            height={70}
+            className="h-30 sm:h-40 w-auto object-contain group-hover:scale-[1.03] transition-smooth"
+          />
             </div>
             <p className="text-sm text-white/70 leading-relaxed mb-6">
               Transformando vidas através da música. Aulas para todas as idades em 3 unidades em Rondônia.
@@ -64,9 +70,9 @@ export function Footer() {
             </ul>
             <div className="font-bold mb-3 flex items-center gap-2"><Phone className="w-4 h-4 text-primary-glow" /> Contato</div>
             <ul className="space-y-1 text-sm text-white/70">
-              <li>(69) 99390-6598</li>
-              <li>(69) 99219-3140</li>
-              <li>(69) 3424-0696</li>
+              <li>(69) 99390-6598 - Som Renovo Pvh</li>
+              <li>(69) 99219-3140 - Som Renovo jipa</li>
+              <li>(69) 3424-0696 - Telefone Fixo</li>
             </ul>
           </div>
         </div>

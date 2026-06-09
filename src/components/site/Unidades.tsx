@@ -1,5 +1,7 @@
 import { useState } from "react";
-import { MapPin, MessageCircle, Navigation } from "lucide-react";
+import { MapPin, Navigation } from "lucide-react";
+import { FaWhatsapp } from "react-icons/fa";
+import MapaUnidades from "./MapaUnidades";
 
 type Unidade = {
   id: string;
@@ -10,9 +12,9 @@ type Unidade = {
   whatsapp: string;
   whatsappLabel: string;
   maps: string;
+  lat: number;
+  lng: number;
   // SVG coords (viewBox 0 0 600 500)
-  x: number;
-  y: number;
 };
 
 const unidades: Unidade[] = [
@@ -25,8 +27,11 @@ const unidades: Unidade[] = [
     whatsapp: "5569993906598",
     whatsappLabel: "(69) 99390-6598",
     maps: "https://www.google.com/maps/search/?api=1&query=Av.+Rio+Madeira+2681+Embratel+Porto+Velho",
-    x: 145,
-    y: 175,
+
+    lat: -8.753106,
+    lng: -63.876217,
+
+   
   },
   {
     id: "jp1",
@@ -37,8 +42,11 @@ const unidades: Unidade[] = [
     whatsapp: "5569992193140",
     whatsappLabel: "(69) 99219-3140",
     maps: "https://www.google.com/maps/search/?api=1&query=Rua+João+dos+Santos+Filho+141+Ji-Paraná",
-    x: 395,
-    y: 310,
+    
+    lat: -10.875384,
+    lng: -61.957084,
+
+    
   },
   {
     id: "jp2",
@@ -46,11 +54,14 @@ const unidades: Unidade[] = [
     cidade: "Ji-Paraná — RO",
     endereco: "Rua Manoel Franco, 412",
     bairro: "Nova Brasília",
-    whatsapp: "556934240696",
-    whatsappLabel: "(69) 3424-0696",
+    whatsapp: "5569992193140",
+    whatsappLabel: "Tel Fixo (69) 3424-0696",
     maps: "https://www.google.com/maps/search/?api=1&query=Rua+Manoel+Franco+412+Nova+Brasília+Ji-Paraná",
-    x: 420,
-    y: 330,
+    
+    lat: -10.889167,
+    lng: -61.925773,
+
+    
   },
 ];
 
@@ -71,68 +82,15 @@ export function Unidades() {
           </p>
         </div>
 
-        {/* Map */}
-        <div className="relative max-w-4xl mx-auto mb-16 reveal reveal-delay-1">
-          <div className="aspect-[6/5] rounded-3xl bg-gradient-to-br from-muted/60 to-background border border-border shadow-card p-6 md:p-10 relative overflow-hidden">
-            <div className="absolute top-4 left-6 text-xs uppercase tracking-[0.2em] font-bold text-muted-foreground">Rondônia</div>
-            <svg viewBox="0 0 600 500" className="w-full h-full" role="img" aria-label="Mapa de Rondônia com as unidades Som Renovo">
-              {/* Stylized Rondônia silhouette */}
-              <path
-                d="M70 140 L130 95 L200 90 L260 120 L320 110 L380 140 L440 130 L500 170 L530 220 L520 280 L490 330 L460 380 L420 410 L360 420 L300 410 L240 400 L190 380 L150 340 L110 300 L80 250 L65 195 Z"
-                fill="oklch(0.96 0.02 27)"
-                stroke="oklch(0.55 0.24 27 / 0.35)"
-                strokeWidth="2"
-                strokeLinejoin="round"
-              />
-              {/* Faint inner contour */}
-              <path
-                d="M120 180 L200 150 L300 160 L400 170 L470 220 L470 310 L400 370 L300 380 L210 360 L150 310 L120 240 Z"
-                fill="none"
-                stroke="oklch(0.55 0.24 27 / 0.15)"
-                strokeWidth="1.5"
-                strokeDasharray="4 6"
-              />
-
-              {/* Markers */}
-              {unidades.map((u) => {
-                const isActive = active === u.id;
-                return (
-                  <g
-                    key={u.id}
-                    onClick={() => setActive(u.id)}
-                    className="cursor-pointer"
-                  >
-                    {isActive && (
-                      <circle cx={u.x} cy={u.y} r="22" fill="oklch(0.55 0.24 27 / 0.18)">
-                        <animate attributeName="r" values="18;30;18" dur="2s" repeatCount="indefinite" />
-                        <animate attributeName="opacity" values="0.6;0;0.6" dur="2s" repeatCount="indefinite" />
-                      </circle>
-                    )}
-                    <circle
-                      cx={u.x}
-                      cy={u.y}
-                      r={isActive ? 12 : 8}
-                      fill="oklch(0.55 0.24 27)"
-                      stroke="white"
-                      strokeWidth="3"
-                      className="transition-all duration-300"
-                    />
-                    <text
-                      x={u.x + 18}
-                      y={u.y + 5}
-                      fontSize="14"
-                      fontWeight={isActive ? 700 : 600}
-                      fill="oklch(0.15 0 0)"
-                      className="select-none"
-                    >
-                      {u.id === "pvh" ? "Porto Velho" : u.id === "jp1" ? "Ji-Paraná I" : "Ji-Paraná II"}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
-        </div>
+      {/* Map */}
+<div className="relative max-w-none mx-auto mb-16 reveal reveal-delay-1">
+  <div className="overflow-hidden rounded-3xl border border-border shadow-card">
+    <MapaUnidades
+      unidades={unidades}
+      active={active}
+    />
+  </div>
+</div>
 
         {/* Unit cards */}
         <div className="grid md:grid-cols-3 gap-6">
@@ -143,7 +101,7 @@ export function Unidades() {
                 type="button"
                 key={u.id}
                 onClick={() => setActive(u.id)}
-                className={`group text-left flex flex-col p-8 rounded-2xl bg-card border shadow-card hover:shadow-elegant hover:-translate-y-2 transition-smooth reveal ${
+                className={`group text-left flex flex-col p-8 rounded-2xl bg-card border shadow-card hover:shadow-elegant hover:-translate-y-2 transition-smooth ${
                   isActive ? "border-primary ring-2 ring-primary/30" : "border-border"
                 }`}
               >
@@ -163,9 +121,9 @@ export function Unidades() {
                     target="_blank"
                     rel="noreferrer"
                     onClick={(e) => e.stopPropagation()}
-                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-gradient-primary text-primary-foreground font-semibold text-sm hover:scale-[1.02] transition-smooth"
+                    className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-green-900 text-primary-foreground font-semibold text-sm hover:scale-[1.02] transition-smooth"
                   >
-                    <MessageCircle className="w-4 h-4" /> WhatsApp
+                    <FaWhatsapp className="w-4 h-4" /> WhatsApp
                   </a>
                   <a
                     href={u.maps}

@@ -19,10 +19,11 @@ export function Sobre() {
               Uma escola que ensina música <span className="text-gradient-primary">e forma pessoas</span>.
             </h2>
             <p className="text-lg text-muted-foreground leading-relaxed mb-4">
-              A Som Renovo nasceu com o propósito de transformar vidas através da música. Atendemos crianças, adolescentes e adultos em um ambiente acolhedor, profissional e cheio de inspiração.
+              Há mais de 10 anos, a Som Renovo transforma vidas através da música. Com 3 unidades em Rondônia, recebemos crianças a partir de 4 anos, adolescentes e adultos em um ambiente acolhedor, inspirador e preparado para desenvolver talentos.
             </p>
+
             <p className="text-lg text-muted-foreground leading-relaxed">
-              Unimos aulas práticas, teoria musical, recitais e experiências que desenvolvem talento, disciplina e sensibilidade artística.
+              Nossa estrutura moderna e metodologia prática e intuitiva totalmente personalizada tornam o aprendizado mais leve e eficiente, com materiais proprios e dinamicos facil de entender, conduzimos cada aluno da primeira nota ao palco. Venha conhecer a Som Renovo e viver essa experiência musical!
             </p>
           </div>
           <div className="relative reveal reveal-delay-1">

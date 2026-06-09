@@ -29,7 +29,7 @@ export function Infantil() {
               <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
             </div>
             <div className="absolute -bottom-6 -right-6 bg-gradient-primary text-primary-foreground rounded-2xl shadow-elegant p-6 max-w-[220px]">
-              <div className="text-3xl font-bold mb-1">3 a 12 anos</div>
+              <div className="text-3xl font-bold mb-1">4 a 7 anos</div>
               <div className="text-sm opacity-90">Musicalização infantil lúdica e afetiva</div>
             </div>
           </div>

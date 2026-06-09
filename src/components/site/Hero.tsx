@@ -18,7 +18,7 @@ const slides = [
   {
     image: heroGuitar,
     title: "Viva a experiência musical",
-    subtitle: "Do estúdio ao palco, momentos que ficam para a vida.",
+    subtitle: "Da primeira nota ao palco, momentos que ficam para a vida.",
   },
   {
     image: heroPiano,

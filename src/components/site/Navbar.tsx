@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { FaWhatsapp } from "react-icons/fa";
 import { Menu, X, Instagram, MessageCircle } from "lucide-react";
 import logo from "@/assets/logo-som-renovo-v2.png";
 
@@ -6,8 +7,7 @@ const links = [
   { href: "#top", label: "Home" },
   { href: "#sobre", label: "Sobre a Som Renovo" },
   { href: "#cursos", label: "Cursos" },
-  { href: "#infantil", label: "Infantil" },
-  { href: "#diferenciais", label: "Diferenciais" },
+  { href: "#infantil", label: "Kids" },
   { href: "#unidades", label: "Localização" },
 ];
 
@@ -90,7 +90,7 @@ export function Navbar() {
                 : "bg-white/20 backdrop-blur hover:bg-white/30 text-white"
             }`}
           >
-            <MessageCircle className="w-4 h-4" />
+            <FaWhatsapp className="w-4 h-4" />
           </a>
         </div>
 
@@ -163,7 +163,7 @@ export function Navbar() {
                 aria-label="WhatsApp"
                 className="w-10 h-10 rounded-full bg-muted hover:bg-primary/10 flex items-center justify-center text-foreground/70 hover:text-primary transition-smooth"
               >
-                <MessageCircle className="w-5 h-5" />
+                <FaWhatsapp className="w-5 h-5" />
               </a>
             </div>
             <a
